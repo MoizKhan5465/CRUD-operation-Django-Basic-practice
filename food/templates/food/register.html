@@ -1,0 +1,133 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #f8f9fa;
+      }
+      .register-card {
+        max-width: 500px;
+        margin: auto;
+        margin-top: 60px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+        background: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="register-card">
+        <h3 class="text-center mb-4">Create Account</h3>
+
+        <!-- Error Display -->
+        {% if form.errors %}
+        <div class="alert alert-danger">Please fix the errors below.</div>
+        {% endif %}
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <!-- First Name & Last Name Row -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">First Name</label>
+              <input
+                type="text"
+                name="first_name"
+                class="form-control"
+                placeholder="Enter first name"
+                required
+              />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Last Name</label>
+              <input
+                type="text"
+                name="last_name"
+                class="form-control"
+                placeholder="Enter last name"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input
+              type="text"
+              name="username"
+              class="form-control"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              placeholder="Enter email"
+              required
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              name="password1"
+              class="form-control"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              name="password2"
+              class="form-control"
+              placeholder="Confirm password"
+              required
+            />
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success">Register</button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3">
+          <small>
+            Already have an account?
+            <a href="{% url 'food:login' %}">Login</a>
+          </small>
+        </div>
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
